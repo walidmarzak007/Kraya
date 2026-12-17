@@ -91,6 +91,14 @@ Une requête de contrôle permet de détecter les chevauchements entre réservat
 ## 6. Nettoyage des données
 
 Les données sources ont été vérifiées et nettoyées avant leur insertion.
+Les fichiers CSV sources contenaient initialement :
+- 11 clients
+- 6 véhicules
+- 25 réservations
+- 18 paiements
+- 10 entretiens
+
+**Total initial : 70 enregistrements.**
 
 | Données | Problème | Décision |
 |---|---|---|
@@ -98,7 +106,7 @@ Les données sources ont été vérifiées et nettoyées avant leur insertion.
 | Clients | Colonnes `source` et `remarque`. | Non retenues. |
 | Réservations | R023 était un doublon de R014. | Doublon exclu. |
 | Réservations | R024 chevauchait R016 pour le même véhicule. | Réservation exclue. |
-| Réservations | R025 contenait des dates incohérentes. | Enregistrement exclu. |
+| Réservations | R025 avait une date de début au format `12/11/2026` et une date de fin (`2026-11-09`) antérieure à la date de début. | Enregistrement exclu. |
 | Paiements | P018 était indiqué en DH au lieu des centimes. | 400 DH convertis en 40 000 centimes. |
 | Entretiens | E10 concernait une assurance et non un entretien. | Enregistrement exclu. |
 
