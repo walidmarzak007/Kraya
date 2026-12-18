@@ -1,6 +1,6 @@
 # Kraya — base de données de location de voitures
 
-> Brief 12 · Sprint 4 · Walid Marzak· 2026/12/17
+> Brief 12 · Sprint 4 · Walid Marzak · 2026/12/17
 
 ## 1. Présentation
 
@@ -21,6 +21,8 @@ L'objectif est d'assurer une gestion organisée des données et de garantir leur
 1. Ouvrir le terminal MySQL.
 2. Exécuter le fichier `schema.sql` pour créer la base de données et les tables.
 3. Exécuter le fichier `seed.sql` pour insérer les données de test.
+
+> **Attention :** `schema.sql` contient des instructions `DROP TABLE IF EXISTS`. Son exécution recrée les tables et supprime les données déjà présentes. À utiliser sur une base de test ou lors d'une réinitialisation volontaire.
 
 ### Fichiers SQL
 - `schema.sql` : structure de la base de données.
@@ -86,7 +88,7 @@ Plusieurs contraintes SQL garantissent la cohérence des données :
 
 Les réservations actives d'un même véhicule ne doivent pas avoir de périodes qui se chevauchent.
 
-Une requête de contrôle permet de détecter les chevauchements entre réservations. Les réservations annulées sont exclues.
+Une requête de contrôle permet de détecter les chevauchements entre réservations actives d'un même véhicule. Les réservations annulées sont exclues. Cette vérification est effectuée par une requête SQL et ne bloque pas automatiquement les insertions.
 
 ## 6. Nettoyage des données
 
@@ -143,6 +145,13 @@ Une tentative de suppression d'un véhicule référencé par des entretiens a é
 Erreur obtenue : `ERROR 1451 (23000)`.
 
 Ce test confirme la protection de l'historique des véhicules.
+
+### Résultats des tests
+
+- Les 10 requêtes métier ont été exécutées avec succès.
+- Le contrôle RG-12 n'a détecté aucun chevauchement (`Empty set`).
+- Le test d'immatriculation en doublon a été rejeté par MySQL (`ERROR 1062`).
+- Le test de suppression d'un véhicule référencé a été rejeté (`ERROR 1451`).
 
 ## 8. Requêtes métier
 
